@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Список известных актёров и количество фильмов с их участием. Узнайте фильмографию Леонардо Ди Каприо, Скарлетт Йоханссон и других.">
+    <meta name="keywords" content="актёры, фильмография, список актёров, кино, Леонардо Ди Каприо, Скарлетт Йоханссон, Том Хэнкс">
+    <meta name="author" content="YourName">
+    <meta name="theme-color" content="#2c3e50">
+
+    <meta property="og:title" content="Список актёров и их фильмография">
+    <meta property="og:description" content="Крупные актёры и количество сыгранных фильмов. Подборка с фото.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-site.com/">
+    <meta property="og:image" content="https://your-site.com/og-image.jpg">
+    <meta property="og:locale" content="ru_RU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Список актёров и их фильмография">
+    <meta name="twitter:description" content="Крупные актёры и количество сыгранных фильмов.">
+    <meta name="twitter:image" content="https://your-site.com/twitter-image.jpg">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <link rel="manifest" href="manifest.json">
+    <title>Список актёров</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .actor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .actor-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .actor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .actor-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .actor-info {
+            padding: 15px 20px 20px;
+        }
+
+        .actor-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .actor-film-count {
+            font-size: 0.95em;
+            color: #666;
+            background: #eef2f7;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .film-count-number {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 600px) {
+            .actor-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Актёры и их фильмография</h1>
+        <div class="actor-grid" id="actorGrid">
+        </div>
+    </div>
+
+    <script>
+        const actors = [
+            {
+                name: "Леонардо Ди Каприо",
+                photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Leonardo_DiCaprio_2019.jpg/320px-Leonardo_DiCaprio_2019.jpg",
+                films: 45
+            },
+            {
+                name: "Скарлетт Йоханссон",
+                photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Scarlett_Johansson_by_Gage_Skidmore_2.jpg/320px-Scarlett_Johansson_by_Gage_Skidmore_2.jpg",
+                films: 38
+            },
+            {
+                name: "Том Хэнкс",
+                photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Tom_Hanks_2019.jpg/320px-Tom_Hanks_2019.jpg",
+                films: 52
+            },
+            {
+                name: "Кейт Бланшетт",
+                photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Cate_Blanchett_2019.jpg/320px-Cate_Blanchett_2019.jpg",
+                films: 47
+            },
+            {
+                name: "Дензел Вашингтон",
+                photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Denzel_Washington_2018.jpg/320px-Denzel_Washington_2018.jpg",
+                films: 55
+            },
+            {
+                name: "Мерил Стрип",
+                photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Meryl_Streep_2019.jpg/320px-Meryl_Streep_2019.jpg",
+                films: 70
+            }
+        ];
+
+        const grid = document.getElementById('actorGrid');
+
+        function renderActors(data) {
+            grid.innerHTML = '';
+            data.forEach(actor => {
+                const card = document.createElement('div');
+                card.className = 'actor-card';
+
+                card.innerHTML = 
+                    <img src="${actor.photo}" alt="${actor.name}" onerror="this.src='https://via.placeholder.com/320x300?text=No+Photo'">
+                    <div class="actor-info">
+                        <div class="actor-name">${actor.name}</div>
+                        <div class="actor-film-count">
+                            🎥 Количество фильмов: <span class="film-count-number">${actor.films}</span>
+                        </div>
+                    </div>
+                ;
+                grid.appendChild(card);
+            });
+        }
+
+        renderActors(actors);
+    </script>
+</body>
+</html>
